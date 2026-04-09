@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Qua Bài Giảng - Lời Ước Hẹn Tìm Chân Lý</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f7f3e9;
+            color: #3e3a35;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #8e9e7b;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #4a5c3e;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .source {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3em;
+            color: #c0392b;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1em;
+            text-align: justify;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bdc3c7;
+        }
+
+        /* Nút Toggle */
+        .btn-toggle {
+            display: block;
+            width: 100%;
+            background-color: #8e9e7b;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-toggle:hover {
+            background-color: #6d7b5d;
+        }
+
+        .btn-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .btn-toggle.active {
+            background-color: #c0392b;
+        }
+
+        .btn-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Nút Phát Âm (Loa) */
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-right: 8px;
+            padding: 0;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .btn-speak:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-speak:active {
+            transform: scale(0.9);
+        }
+
+        /* Phần nội dung ẩn */
+        .hidden-content {
+            display: none;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vocab-list, .grammar-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .vocab-list li, .grammar-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .vocab-list li:last-child, .grammar-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .vocab-content {
+            flex-grow: 1;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        .vocab-ipa {
+            color: #d35400; 
+            font-family: 'Arial', sans-serif; 
+            margin: 0 6px;
+            font-size: 1.05em;
+        }
+
+        .vocab-type {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .grammar-structure {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .example-box {
+            background-color: #f1f8e9;
+            padding: 12px 15px;
+            border-left: 3px solid #8bc34a;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+        }
+        
+        .example-en {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .example-vi {
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Lời Ước Hẹn Tìm Chân Lý</h1>
+    <div class="source">(Trích bài giảng: “Ngài Xá Lợi Phất và Mục Kiền Liên theo Phật” – TT.TS.Thích Chân Quang – từ phút 9:23-11:11)</div>
+
+    <div class="section-title">Nội dung Tiếng Việt</div>
+    <div class="text-content">
+        “Từ nhỏ đến lớn là hai người muốn gì được nấy, chỉ có một cái điều là hai Ngài không muốn điều bậy bạ, cần cái gì là cha mẹ cho cái đó, cần cái gì cha mẹ đáp ứng cái đó, cho đến khi mà cần một điều mà làm cả nhà chửng hửng là xin đi tu, thì ba mẹ cảm thấy hụt hẫng buồn, nhưng mà cũng không dám trái ý. Thế là hai Ngài đi tu và đầu tiên dắt theo rất nhiều tùy tùng của mình, đến tu với Ngài Sanyaya, đó là một đạo sĩ nổi tiếng ở khu vực thành Vương Xá.<br><br>
+
+        Ở thành Vương Xá lúc đó có nổi lên một đạo sĩ, tên là Sanyaya, thì ông là một người mà có đạo lý có tu thiền và giỏi biện luận, nên hay giảng pháp. Và trong cái thời đó ở Vương Xá thành, sau khi ông Alara Kalama và ông Uất Đầu Lâm Phất mất rồi, thì chỉ còn lại là ông Sanyaya nổi lên, như là một đạo sư số 1 khu vực của kinh thành Vương Xá đó. Vì ổng nổi tiếng cho nên hai anh em cũng không biết tu với ai, thì chỉ thấy ổng nổi tiếng là đến gia nhập và xuất gia vào đó, và nhiều người tùy tùng của mình cũng tu như vậy.<br><br>
+
+        Nhưng mà chỉ có một điều là trí tuệ của hai người cao siêu quá, nên những điều ông thầy dạy nói một hiểu mười, nói mười hiểu trăm, nên lần lần hiểu hơn cả ông Thầy của mình, và trong lòng cứ ray rứt, ray rứt, nói Thầy mình còn một cái gì đó, chưa ổn, tức là cái giáo lý của Thầy mình còn gì đó cảm thấy nó chưa cao siêu lắm, nhưng bây giờ cũng không biết thế nào, thôi cứ ráng tu chờ đợi. Và có hẹn nhau thế này, hai người có ước hẹn với nhau là trong hai chúng ta nếu người nào mà tìm được cái sự giác ngộ thật sự thì phải đi về báo cho người kia.”
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('english-translation')">📖 Hiển thị Bản dịch Tiếng Anh (English Translation)</button>
+    <div id="english-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            "From childhood to adulthood, the two got whatever they wanted. The only thing was that they never desired anything improper. Whatever they needed, their parents gave them; whatever they needed, their parents provided, until they demanded something that left the whole family stunned: asking to ordain. Their parents felt disappointed and sad but dared not go against their wishes. Thus, the two ordained, initially taking along many of their attendants, to practice under Guru Sanjaya, a famous ascetic in the Rajagaha area.<br><br>
+
+            In Rajagaha at that time, an ascetic named Sanjaya rose to prominence. He was someone who possessed moral principles, practiced meditation, and was skilled in debate, so he often preached the Dhamma. During that period in Rajagaha, after Alara Kalama and Uddaka Ramaputta passed away, only Sanjaya remained, emerging as the number one guru in the Rajagaha capital area. Because he was famous, and the two brothers did not know who else to study under, seeing his fame, they joined and ordained there, and many of their attendants practiced likewise.<br><br>
+
+            But there was one thing: the intellect of the two was so transcendent that whatever the teacher taught, when he said one, they understood ten; when he said ten, they understood a hundred. Therefore, they gradually understood even more than their teacher. Yet, in their hearts, they kept feeling a lingering restlessness, thinking there was still something not quite right with their teacher—meaning his teachings felt somewhat lacking in transcendence. But not knowing what else to do at the moment, they just tried to keep practicing and waiting. They made a pact with each other: 'Between the two of us, whoever finds true enlightenment first must return and inform the other.'"
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('vocabulary')">📝 Hiển thị Từ vựng (Vocabulary & Pronunciation)</button>
+    <div id="vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakText('Improper')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Improper</span> <span class="vocab-ipa">/ɪmˈprɑːpər/</span> <span class="vocab-type">(adj)</span>: Bậy bạ, không đúng đắn.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Stunned')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Stunned</span> <span class="vocab-ipa">/stʌnd/</span> <span class="vocab-type">(adj)</span>: Sững sờ, chửng hửng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Attendant')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Attendant</span> <span class="vocab-ipa">/əˈtendənt/</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu hạ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Prominence')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Prominence</span> <span class="vocab-ipa">/ˈprɑːmɪnəns/</span> <span class="vocab-type">(n)</span>: Sự nổi bật, nổi lên.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Debate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Debate</span> <span class="vocab-ipa">/dɪˈbeɪt/</span> <span class="vocab-type">(n/v)</span>: Tranh luận, biện luận.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Transcendent')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Transcendent</span> <span class="vocab-ipa">/trænˈsendənt/</span> <span class="vocab-type">(adj)</span>: Cao siêu, siêu việt.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Restlessness')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Restlessness</span> <span class="vocab-ipa">/ˈrestləsnəs/</span> <span class="vocab-type">(n)</span>: Sự bồn chồn, ray rứt.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Lingering')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Lingering</span> <span class="vocab-ipa">/ˈlɪŋɡərɪŋ/</span> <span class="vocab-type">(adj)</span>: Dai dẳng, kéo dài.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Pact')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Pact</span> <span class="vocab-ipa">/pækt/</span> <span class="vocab-type">(n)</span>: Lời ước hẹn, hiệp ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Enlightenment')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Enlightenment</span> <span class="vocab-ipa">/ɪnˈlaɪtnmənt/</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('grammar')">🌿 Hiển thị Cấu trúc & Ví dụ (Theme: Vietnamese Traditional Culture)</button>
+    <div id="grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Whatever + S + V</span>
+                <em>Bất cứ điều gì... / Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('During the Tet holiday, whatever traditional dishes you want to eat, you can find them in a Vietnamese family\'s kitchen.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">During the Tet holiday, whatever traditional dishes you want to eat, you can find them in a Vietnamese family's kitchen.</span><br>
+                    <span class="example-vi">Dịch: Trong dịp lễ Tết, bất cứ món ăn truyền thống nào bạn muốn ăn, bạn đều có thể tìm thấy trong gian bếp của một gia đình người Việt.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Dare not + Verb (infinitive)</span>
+                <em>Không dám làm gì (Thể hiện sự cung kính, nề nếp).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('In traditional Vietnamese culture, children dare not disrespect their parents or elders.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">In traditional Vietnamese culture, children dare not disrespect their parents or elders.</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa truyền thống Việt Nam, con cái không dám thiếu tôn trọng cha mẹ hoặc người lớn tuổi.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Be skilled in + V-ing / Noun</span>
+                <em>Giỏi về việc gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Vietnamese artisans are highly skilled in weaving bamboo and rattan to make beautiful traditional crafts.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Vietnamese artisans are highly skilled in weaving bamboo and rattan to make beautiful traditional crafts.</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân Việt Nam rất giỏi trong việc đan tre và mây để làm ra những món đồ thủ công truyền thống tuyệt đẹp.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Understand even more than...</span>
+                <em>Hiểu hơn cả... (Nhấn mạnh sự am tường sâu sắc).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('After years of researching folk music, the young artist understands the art of Don Ca Tai Tu even more than some veteran performers.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">After years of researching folk music, the young artist understands the art of Don Ca Tai Tu even more than some veteran performers.</span><br>
+                    <span class="example-vi">Dịch: Sau nhiều năm nghiên cứu âm nhạc dân gian, người nghệ sĩ trẻ hiểu về nghệ thuật Đờn ca tài tử hơn cả một số nghệ sĩ biểu diễn kỳ cựu.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Make a pact to do something</span>
+                <em>Có ước hẹn / Giao ước làm việc gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The villagers made a pact to preserve their traditional silk-making craft for future generations.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The villagers made a pact to preserve their traditional silk-making craft for future generations.</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã ước hẹn với nhau sẽ gìn giữ nghề làm lụa truyền thống của họ cho các thế hệ tương lai.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('russian-translation')" style="background-color: #d35400;">📖 Hiển thị Bản dịch Tiếng Nga (Русский перевод)</button>
+    <div id="russian-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #e74c3c; font-family: 'Lora', serif; font-size: 1.15em;">
+            С самого детства они получали всё, что хотели. Единственное, они никогда не желали ничего дурного. Всё, что им было нужно, родители давали им, пока они не попросили о том, что ошеломило всю семью: они попросили разрешения стать монахами. Их родители почувствовали разочарование и грусть, но не посмели пойти против их воли. Итак, они стали монахами и сначала взяли с собой многих своих слуг, чтобы практиковать под руководством Санджаи, известного аскета в районе Раджагахи.<br><br>
+
+            В то время в Раджагахе появился аскет по имени Санджая. Он был человеком, обладающим моральными принципами, практиковал медитацию и был искусен в дебатах, поэтому часто читал проповеди. В то время в столице Раджагахи, после смерти Алары Каламы и Уддаки Рамапутты, остался только Санджая, став духовным учителем номер один в этом регионе. Поскольку он был известен, а два брата не знали, у кого еще учиться, они присоединились к нему и приняли монашество там, и многие из их слуг последовали их примеру.<br><br>
+
+            Но было одно: интеллект этих двоих был настолько выдающимся, что когда учитель говорил одно, они понимали десять; когда он говорил десять, они понимали сто. Поэтому постепенно они стали понимать больше, чем их собственный учитель. В их сердцах росло беспокойство; они чувствовали, что с учением их наставника что-то не так, что оно не является высшим. Но, не зная, что делать, они просто старались продолжать практику и ждать. И они договорились между собой: «Если кто-то из нас двоих первым найдет истинное просветление, он должен вернуться и сообщить об этом другому».
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('russian-vocabulary')" style="background-color: #d35400;">📝 Hiển thị Từ vựng Tiếng Nga (Словарь & Cách đọc)</button>
+    <div id="russian-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Детство')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Детство</span> <span class="vocab-ipa">[đết-xtvơ]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Монах')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Монах</span> <span class="vocab-ipa">[ma-nákh]</span> <span class="vocab-type">(n)</span>: Tu sĩ, nhà sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Слуга')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Слуга</span> <span class="vocab-ipa">[xlu-gá]</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Известный')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Известный</span> <span class="vocab-ipa">[id-viết-xni]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Мудрость')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Мудрость</span> <span class="vocab-ipa">[mú-đrợt-xt]</span> <span class="vocab-type">(n)</span>: Trí tuệ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Понимать')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Понимать</span> <span class="vocab-ipa">[pa-ni-mát]</span> <span class="vocab-type">(v)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Учитель')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Учитель</span> <span class="vocab-ipa">[u-chí-chen]</span> <span class="vocab-type">(n)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Ждать')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Ждать</span> <span class="vocab-ipa">[gi-đát]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Обещание')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Обещание</span> <span class="vocab-ipa">[a-bi-sa-nhi-ê]</span> <span class="vocab-type">(n)</span>: Lời ước hẹn, lời hứa.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakRussianText('Просветление')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Просветление</span> <span class="vocab-ipa">[pra-xviệt-lê-nhi-ê]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('russian-grammar')" style="background-color: #d35400;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Nga (Theme: Văn hóa Việt Nam)</button>
+    <div id="russian-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Получать всё, что хочешь</span>
+                <em>Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakRussianText('Во время Тэта дети получают всё, что хотят.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Во время Тэта дети получают всё, что хотят.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #d35400;">[Va vờ-rê-mia Tê-ta điê-chi pa-lu-chai-út vxô, xtô kha-chát]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em muốn gì được nấy (nhận được mọi thứ chúng muốn).</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Не сметь + Động từ nguyên thể</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakRussianText('Во вьетнамской культуре дети не смеют перечить родителям.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Во вьетнамской культуре дети не смеют перечить родителям.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #d35400;">[Va việt-nam-xcơi cun-tu-rê điê-chi nhi xmiê-yút pi-riê-chít ra-đi-chi-li-am]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa Việt Nam, con cái không dám cãi lời cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Быть известным + Danh từ (Cách 5 - Instrumental)</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakRussianText('Вьетнам известен своей традиционной кухней.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Вьетнам известен своей традиционной кухней.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #d35400;">[Việt-nam id-viết-xchiên xva-yêi tra-đi-xi-ôn-nơi cúc-nhi-êy]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Понимать больше, чем...</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakRussianText('Старые мастера понимают традиционное искусство больше, чем молодые.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Старые мастера понимают традиционное искусство больше, чем молодые.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #d35400;">[Xta-rư-iê ma-xti-ra pa-ni-ma-yút tra-đi-xi-ôn-na-yê ít-xcut-xtvơ bôn-sê, chiêm ma-la-đi-iê]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả những người trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Договориться + Động từ nguyên thể</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakRussianText('Жители деревни договорились сохранить этот обычай.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Жители деревни договорились сохранить этот обычай.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #d35400;">[Gí-ti-li đi-riếp-nhi đa-ga-va-rí-lít xa-khra-nít ê-tớt a-bớ-chai]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước (ước hẹn) giữ gìn phong tục này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('german-translation')" style="background-color: #2980b9;">📖 Hiển thị Bản dịch Tiếng Đức (Deutsche Übersetzung)</button>
+    <div id="german-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            Von Kindheit an bis zum Erwachsenenalter bekamen die beiden alles, was sie wollten. Das Einzige war, dass sie nie etwas Unangemessenes verlangten. Was auch immer sie brauchten, ihre Eltern gaben es ihnen, bis sie um etwas baten, das die ganze Familie fassungslos machte: Sie baten um die Erlaubnis, Mönche zu werden. Ihre Eltern fühlten sich enttäuscht und traurig, wagten es aber nicht, sich ihrem Willen zu widersetzen. Also wurden die beiden Mönche und nahmen zunächst viele ihrer Diener mit, um unter Guru Sanjaya zu praktizieren, einem berühmten Asketen in der Gegend von Rajagaha.<br><br>
+
+            Zu dieser Zeit trat in Rajagaha ein Asket namens Sanjaya in den Vordergrund. Er war jemand, der moralische Prinzipien besaß, Meditation praktizierte und im Debattieren geschickt war, weshalb er oft den Dhamma predigte. In jener Zeit, nachdem Alara Kalama und Uddaka Ramaputta verstorben waren, blieb in der Hauptstadt Rajagaha nur noch Sanjaya als Guru Nummer eins der Region übrig. Da er berühmt war und die beiden Brüder nicht wussten, bei wem sie sonst lernen sollten, schlossen sie sich ihm an und wurden dort ordiniert, und viele ihrer Diener taten es ihnen gleich.<br><br>
+
+            Aber es gab eine Sache: Der Intellekt der beiden war so überragend, dass sie zehn verstanden, wenn der Lehrer eins sagte; und wenn er zehn sagte, verstanden sie hundert. Daher verstanden sie allmählich sogar mehr als ihr eigener Lehrer. In ihren Herzen wuchs eine Unruhe; sie dachten, dass mit den Lehren ihres Meisters etwas nicht stimmte – sie fühlten, dass es ihnen etwas an Transzendenz mangelte. Da sie aber im Moment nicht wussten, was sie sonst tun sollten, versuchten sie einfach, weiter zu praktizieren und zu warten. Sie schlossen folgenden Pakt miteinander: "Wer von uns beiden zuerst die wahre Erleuchtung findet, muss zurückkehren und den anderen informieren."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('german-vocabulary')" style="background-color: #2980b9;">📝 Hiển thị Từ vựng Tiếng Đức (Wortschatz & Cách đọc)</button>
+    <div id="german-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Kindheit')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Kindheit</span> <span class="vocab-ipa">[Kin-hai-tờ]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Mönch')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Mönch</span> <span class="vocab-ipa">[Mơn-sờ]</span> <span class="vocab-type">(n)</span>: Tu sĩ, nhà sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Diener')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Diener</span> <span class="vocab-ipa">[Đi-nờ]</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Berühmt')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Berühmt</span> <span class="vocab-ipa">[Bê-rum-tờ]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Erleuchtung')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Erleuchtung</span> <span class="vocab-ipa">[E-loi-s-tung]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Verstehen')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Verstehen</span> <span class="vocab-ipa">[Phea-stê-ần]</span> <span class="vocab-type">(v)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Lehrer')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Lehrer</span> <span class="vocab-ipa">[Lê-rờ]</span> <span class="vocab-type">(n)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Warten')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Warten</span> <span class="vocab-ipa">[Va-tần]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Pakt')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Pakt</span> <span class="vocab-ipa">[Pác-tờ]</span> <span class="vocab-type">(n)</span>: Lời ước hẹn, hiệp ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakGermanText('Debattieren')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Debattieren</span> <span class="vocab-ipa">[Đê-ba-ti-rần]</span> <span class="vocab-type">(v)</span>: Tranh luận, biện luận.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('german-grammar')" style="background-color: #2980b9;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Đức (Theme: Văn hóa Việt Nam)</button>
+    <div id="german-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Bekommen, was man will</span>
+                <em>Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakGermanText('Während des Tet-Festes bekommen Kinder alles, was sie wollen.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Während des Tet-Festes bekommen Kinder alles, was sie wollen.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #2980b9;">[Vê-rần đét Tét-phét-xtợt bế-com-mần kin-đờ a-lợt, vat di von-lần]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em muốn gì được nấy (nhận được mọi thứ chúng muốn).</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Sich nicht trauen, etwas zu tun</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakGermanText('In der vietnamesischen Kultur trauen sich Kinder nicht, ihren Eltern zu widersprechen.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">In der vietnamesischen Kultur trauen sich Kinder nicht, ihren Eltern zu widersprechen.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #2980b9;">[In đe Việt-nam-mê-di-sần cun-tua trau-ần dích kin-đờ ních, i-rần eo-tần chu vi-đờ-xprê-sần]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa Việt Nam, con cái không dám cãi lời cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Berühmt sein für + Akk</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakGermanText('Vietnam ist berühmt für seine traditionelle Küche.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Vietnam ist berühmt für seine traditionelle Küche.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #2980b9;">[Việt-nam i-xtờ bê-rum-tờ phu-ờ dai-nờ tra-đi-xi-ô-ne-lờ cu-sờ]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Mehr verstehen als...</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakGermanText('Alte Meister verstehen die traditionelle Kunst mehr als die Jugend.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Alte Meister verstehen die traditionelle Kunst mehr als die Jugend.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #2980b9;">[An-tờ mai-xtờ phea-stê-ần đi tra-đi-xi-ô-ne-lờ cun-xtờ me-ờ an-xtờ đi du-gần-tờ]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả giới trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Einen Pakt schließen</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakGermanText('Die Dorfbewohner schlossen einen Pakt, diesen Brauch zu bewahren.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Die Dorfbewohner schlossen einen Pakt, diesen Brauch zu bewahren.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #2980b9;">[Đi đo-phờ-bê-vô-nờ s-lốt-sần ai-nần Pác-tờ, đi-dần brao-khờ chu bê-va-rần]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước giữ gìn phong tục này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('spanish-translation')" style="background-color: #16a085;">📖 Hiển thị Bản dịch Tiếng Tây Ban Nha (Traducción al Español)</button>
+    <div id="spanish-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #1abc9c; font-family: 'Lora', serif; font-size: 1.15em;">
+            Desde la infancia hasta la edad adulta, los dos conseguían todo lo que querían. Lo único era que nunca deseaban nada inapropiado. Cualquier cosa que necesitaran, sus padres se la daban, hasta que pidieron algo que dejó a toda la familia atónita: pidieron permiso para ser monjes. Sus padres se sintieron decepcionados y tristes, pero no se atrevieron a ir en contra de su voluntad. Así, los dos se convirtieron en monjes y, al principio, llevaron consigo a muchos de sus sirvientes para practicar bajo la guía del gurú Sanjaya, un famoso asceta en el área de Rajagaha.<br><br>
+
+            En Rajagaha en ese momento, un asceta llamado Sanjaya alcanzó prominencia. Era alguien que poseía principios morales, practicaba la meditación y era hábil en el debate, por lo que a menudo predicaba el Dhamma. Durante ese período en la capital de Rajagaha, después del fallecimiento de Alara Kalama y Uddaka Ramaputta, solo quedó Sanjaya, emergiendo como el gurú número uno en la región. Como era famoso, y los dos hermanos no sabían con quién más estudiar, al ver su fama, se unieron y se ordenaron allí, y muchos de sus sirvientes también practicaron de la misma manera.<br><br>
+
+            Pero había una cosa: el intelecto de los dos era tan trascendente que lo que fuera que el maestro enseñara, cuando decía uno, entendían diez; cuando decía diez, entendían cien. Por lo tanto, gradualmente entendieron incluso más que su propio maestro. Y en sus corazones, seguían sintiendo una inquietud persistente, pensando que todavía había algo que no estaba del todo bien con su maestro, lo que significa que sentían que sus enseñanzas carecían de trascendencia. Pero como no sabían qué más hacer en ese momento, simplemente intentaron seguir practicando y esperando. Hicieron un pacto entre ellos: "Entre nosotros dos, quien encuentre primero la verdadera iluminación debe regresar e informar al otro."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('spanish-vocabulary')" style="background-color: #16a085;">📝 Hiển thị Từ vựng Tiếng Tây Ban Nha (Vocabulario & Cách đọc)</button>
+    <div id="spanish-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Infancia')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Infancia</span> <span class="vocab-ipa">[in-phan-xi-a]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Monje')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Monje</span> <span class="vocab-ipa">[mon-khê]</span> <span class="vocab-type">(n)</span>: Tu sĩ, nhà sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Sirviente')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Sirviente</span> <span class="vocab-ipa">[xir-vi-ên-tê]</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Famoso')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Famoso</span> <span class="vocab-ipa">[pha-mô-xô]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Iluminación')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Iluminación</span> <span class="vocab-ipa">[i-lu-mi-na-xi-ôn]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Entender')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Entender</span> <span class="vocab-ipa">[ên-tên-đe]</span> <span class="vocab-type">(v)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Maestro')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Maestro</span> <span class="vocab-ipa">[ma-ếch-xtrô]</span> <span class="vocab-type">(n)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Esperar')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Esperar</span> <span class="vocab-ipa">[ếch-pê-ra]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Pacto')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Pacto</span> <span class="vocab-ipa">[pác-tô]</span> <span class="vocab-type">(n)</span>: Lời ước hẹn, hiệp ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakSpanishText('Debate')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Debate</span> <span class="vocab-ipa">[đê-ba-tê]</span> <span class="vocab-type">(n)</span>: Tranh luận, biện luận.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('spanish-grammar')" style="background-color: #16a085;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Tây Ban Nha (Theme: Văn hóa Việt Nam)</button>
+    <div id="spanish-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Conseguir todo lo que uno quiere</span>
+                <em>Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakSpanishText('Durante el Tet, los niños consiguen todo lo que quieren.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Durante el Tet, los niños consiguen todo lo que quieren.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #16a085;">[Đu-ran-tê êl Tết, lốc ni-nhốc con-xi-ghên tô-đô lô kê ki-ê-rên]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em muốn gì được nấy (nhận được mọi thứ chúng muốn).</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. No atreverse a hacer algo</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakSpanishText('En la cultura vietnamita, los niños no se atreven a contradecir a sus padres.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">En la cultura vietnamita, los niños no se atreven a contradecir a sus padres.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #16a085;">[Ên la cul-tu-ra việt-na-mi-ta, lốc ni-nhốc nô xê a-trê-vên a con-tra-đê-xir a xút pa-đrết]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa Việt Nam, con cái không dám cãi lời cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Ser famoso por</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakSpanishText('Vietnam es famoso por su cocina tradicional.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Vietnam es famoso por su cocina tradicional.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #16a085;">[Việt-nam ếch pha-mô-xô por xu cô-xi-na tra-đi-xi-ô-nan]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Entender más que...</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakSpanishText('Los viejos maestros entienden el arte tradicional más que los jóvenes.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Los viejos maestros entienden el arte tradicional más que los jóvenes.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #16a085;">[Lốc vi-ê-khốc ma-ếch-xtrốc ên-ti-ên-đên êl a-rờ-tê tra-đi-xi-ô-nan mát kê lốc khố-vê-nết]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả những người trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Hacer un pacto</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakSpanishText('Los aldeanos hicieron un pacto para conservar esta costumbre.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Los aldeanos hicieron un pacto para conservar esta costumbre.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #16a085;">[Lốc an-đê-a-nốc i-xi-ê-rôn un pác-tô pa-ra con-xéc-va ếch-ta cộc-xtum-brê]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước giữ gìn phong tục này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('french-translation')" style="background-color: #34495e;">📖 Hiển thị Bản dịch Tiếng Pháp (Traduction française)</button>
+    <div id="french-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #2c3e50; font-family: 'Lora', serif; font-size: 1.15em;">
+            Depuis l'enfance jusqu'à l'âge adulte, les deux obtenaient tout ce qu'ils voulaient. La seule chose était qu'ils ne désiraient jamais rien d'inapproprié. Tout ce dont ils avaient besoin, leurs parents le leur donnaient ; tout ce dont ils avaient besoin, leurs parents le fournissaient, jusqu'à ce qu'ils demandent quelque chose qui laisse toute la famille stupéfaite : demander l'ordination. Leurs parents se sentaient déçus et tristes mais n'osaient pas aller contre leurs souhaits. Ainsi, les deux ont été ordonnés, emmenant initialement avec eux beaucoup de leurs serviteurs, pour pratiquer sous la direction du gourou Sanjaya, un ascète célèbre dans la région de Rajagaha.<br><br>
+
+            À Rajagaha à cette époque, un ascète nommé Sanjaya a pris de l'importance. Il était quelqu'un qui possédait des principes moraux, pratiquait la méditation et était habile dans le débat, c'est pourquoi il prêchait souvent le Dhamma. Durant cette période à Rajagaha, après la disparition d'Alara Kalama et d'Uddaka Ramaputta, seul Sanjaya restait, émergeant comme le gourou numéro un dans la région. Parce qu'il était célèbre, et que les deux frères ne savaient pas avec qui d'autre étudier, voyant sa renommée, ils l'ont rejoint et ont été ordonnés là-bas, et beaucoup de leurs serviteurs ont pratiqué de même.<br><br>
+
+            Mais il y avait une chose : l'intellect des deux était si transcendant que quoi que l'enseignant enseigne, quand il disait un, ils comprenaient dix ; quand il disait dix, ils comprenaient cent. Par conséquent, ils comprenaient progressivement encore plus que leur enseignant. Pourtant, dans leurs cœurs, ils continuaient à ressentir une agitation persistante, pensant qu'il y avait encore quelque chose qui n'allait pas tout à fait avec leur enseignant — signifiant que ses enseignements semblaient quelque peu manquer de transcendance. Mais ne sachant que faire d'autre sur le moment, ils ont juste essayé de continuer à pratiquer et à attendre. Ils ont fait un pacte l'un avec l'autre : 'Entre nous deux, celui qui trouve la véritable illumination en premier doit revenir et informer l'autre.'
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('french-vocabulary')" style="background-color: #34495e;">📝 Hiển thị Từ vựng Tiếng Pháp (Vocabulaire & Cách đọc)</button>
+    <div id="french-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Enfance')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Enfance</span> <span class="vocab-ipa">[ăng-phăng-xờ]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Moine')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Moine</span> <span class="vocab-ipa">[mwan-nờ]</span> <span class="vocab-type">(n)</span>: Tu sĩ, nhà sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Serviteur')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Serviteur</span> <span class="vocab-ipa">[xéc-vi-tơ]</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Célèbre')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Célèbre</span> <span class="vocab-ipa">[xê-le-brờ]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Illumination')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Illumination</span> <span class="vocab-ipa">[i-lu-mi-na-xy-ông]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Comprendre')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Comprendre</span> <span class="vocab-ipa">[công-pơ-răng-đrờ]</span> <span class="vocab-type">(v)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Enseignant')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Enseignant</span> <span class="vocab-ipa">[ăng-xê-nhăng]</span> <span class="vocab-type">(n)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Attendre')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Attendre</span> <span class="vocab-ipa">[a-tăng-đrờ]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Pacte')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Pacte</span> <span class="vocab-ipa">[pác-tờ]</span> <span class="vocab-type">(n)</span>: Lời ước hẹn, hiệp ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakFrenchText('Sagesse')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Sagesse</span> <span class="vocab-ipa">[xa-giét-xờ]</span> <span class="vocab-type">(n)</span>: Trí tuệ, sự thông thái.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('french-grammar')" style="background-color: #34495e;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Pháp (Theme: Văn hóa Việt Nam)</button>
+    <div id="french-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Obtenir tout ce qu'on veut</span>
+                <em>Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakFrenchText('Pendant le Têt, les enfants obtiennent tout ce qu\'ils veulent.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Pendant le Têt, les enfants obtiennent tout ce qu'ils veulent.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #34495e;">[Păng-đăng lờ tết, lê zăng-phăng dốp-ti-ên-nờ tu xờ qu'i vun-lờ]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em muốn gì được nấy.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. Ne pas oser + Động từ nguyên thể</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakFrenchText('Dans la culture vietnamienne, les enfants n\'osent pas contredire leurs parents.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Dans la culture vietnamienne, les enfants n'osent pas contredire leurs parents.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #34495e;">[Đăng la cun-tu-rờ vi-ét-na-mi-ên-nờ, lê zăng-phăng nô-giờ pa công-tờ-ra-đi-rờ lơ pa-răng]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa Việt Nam, con cái không dám cãi lời cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. Être célèbre pour...</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakFrenchText('Le Vietnam est célèbre pour sa cuisine traditionnelle.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Le Vietnam est célèbre pour sa cuisine traditionnelle.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #34495e;">[Lờ vi-ét-nam ê xê-le-brờ pua xa cui-zin tra-đi-xy-ô-nên-lờ]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. Comprendre plus que...</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakFrenchText('Les anciens artisans comprennent l\'art traditionnel plus que les jeunes.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Les anciens artisans comprennent l'art traditionnel plus que les jeunes.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #34495e;">[Lê zăng-xy-ăng dác-ti-zăng công-pơ-rê-nờ lác tra-đi-xy-ô-nên-lờ pơ-lu cơ lê giơ-nờ]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả giới trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Faire un pacte</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakFrenchText('Les villageois ont fait un pacte pour préserver cette coutume.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Les villageois ont fait un pacte pour préserver cette coutume.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #34495e;">[Lê vi-la-gio-a dông phê âng pác-tờ pua pơ-rê-zéc-vê xét cu-tu-mờ]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước (ước hẹn) giữ gìn phong tục này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('chinese-translation')" style="background-color: #c0392b;">📖 Hiển thị Bản dịch Tiếng Trung (中文翻译)</button>
+    <div id="chinese-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #e74c3c; font-family: 'Lora', serif; font-size: 1.15em;">
+            從小到大，兩人都心想事成。唯一的一點是，他們從不渴求不當之物。無論需要什麼，父母都會滿足他們，直到有一天，他們提出了一個讓全家愕然的要求：出家修行。他們的父母感到失落和悲傷，但也不敢違背他們的心意。於是，兩人出家了，最初還帶著許多隨從，來到王舍城地區著名的修道者散若夷（Sanjaya）門下修行。<br><br>
+
+            當時在王舍城，有一位名叫散若夷的修道者聲名鵲起。他是一位有道德、修習禪定且善於辯論的人，因此經常講經說法。在那時的王舍城，阿羅邏迦藍（Alara Kalama）和鬱頭藍弗（Uddaka Ramaputta）去世後，只剩下散若夷，成為該地區首屈一指的導師。因為他名氣很大，而兩兄弟也不知道該跟隨誰修行，見他如此著名便加入並在他門下出家，他們的許多隨從也跟著一起修行。<br><br>
+
+            但有一點：兩人的智慧太過高超，老師教的東西，他們聞一知十，聞十知百。因此，他們漸漸地比自己的老師懂得還要多。在他們心裡，始終有一種揮之不去的困惑，總覺得老師的教義還有什麼不對勁的地方——也就是感覺這教義還不夠高深。但目前也不知道該怎麼辦，只好努力繼續修行並等待。他們彼此之間定下了一個約定：「在我們兩人中，如果誰先找到了真正的覺悟，就必須回來告訴另一個人。」
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('chinese-vocabulary')" style="background-color: #c0392b;">📝 Hiển thị Từ vựng Tiếng Trung (词汇 & Cách đọc)</button>
+    <div id="chinese-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('童年')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">童年 (Tóngnián)</span> <span class="vocab-ipa">[Thủng niến]</span> <span class="vocab-type">(Hán Việt: Đồng niên)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('出家')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">出家 (Chūjiā)</span> <span class="vocab-ipa">[Chu cha]</span> <span class="vocab-type">(Hán Việt: Xuất gia)</span>: Đi tu, xuất gia.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('隨從')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">隨從 (Suícóng)</span> <span class="vocab-ipa">[Suấy chúng]</span> <span class="vocab-type">(Hán Việt: Tùy tòng)</span>: Tùy tùng, người đi theo.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('著名')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">著名 (Zhùmíng)</span> <span class="vocab-ipa">[Chu mính]</span> <span class="vocab-type">(Hán Việt: Trứ danh)</span>: Nổi tiếng, lừng danh.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('智慧')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">智慧 (Zhìhuì)</span> <span class="vocab-ipa">[Chư huây]</span> <span class="vocab-type">(Hán Việt: Trí tuệ)</span>: Trí tuệ, sự thông thái.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('理解')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">理解 (Lǐjiě)</span> <span class="vocab-ipa">[Lí chiể]</span> <span class="vocab-type">(Hán Việt: Lý giải)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('導師')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">導師 (Dǎoshī)</span> <span class="vocab-ipa">[Tảo sư]</span> <span class="vocab-type">(Hán Việt: Đạo sư)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('等待')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">等待 (Děngdài)</span> <span class="vocab-ipa">[Tẩng tai]</span> <span class="vocab-type">(Hán Việt: Đẳng đãi)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('約定')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">約定 (Yuēdìng)</span> <span class="vocab-ipa">[Duê tinh]</span> <span class="vocab-type">(Hán Việt: Ước định)</span>: Lời ước hẹn, giao ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakChineseText('覺悟')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">覺悟 (Juéwù)</span> <span class="vocab-ipa">[Chuế u]</span> <span class="vocab-type">(Hán Việt: Giác ngộ)</span>: Sự giác ngộ.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('chinese-grammar')" style="background-color: #c0392b;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Trung (Theme: Văn hóa Việt Nam)</button>
+    <div id="chinese-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. 要什麼有什麼 (Yào shénme yǒu shénme)</span>
+                <em>Muốn gì được nấy.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakChineseText('在春節期間，孩子們幾乎要什麼有什麼。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">在春節期間，孩子們幾乎要什麼有什麼。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #c0392b;">[Chai chuân chiế chí chiên, hái chư mân chi hu yao sẩn mơ yẩu sẩn mơ]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em gần như muốn gì được nấy.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. 不敢做某事 (Bù gǎn zuò mǒu shì)</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakChineseText('在越南傳統文化中，晚輩不敢頂撞長輩。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">在越南傳統文化中，晚輩不敢頂撞長輩。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #c0392b;">[Chai duê nán chuán thủng uấn hoa chung, uản bầy pu cản tǐng chuang chảng bầy]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa truyền thống Việt Nam, hậu bối không dám cãi lời trưởng bối (người lớn).</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. 以...聞名 (Yǐ... wénmíng)</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakChineseText('越南以其豐富的傳統美食而聞名。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">越南以其豐富的傳統美食而聞名。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #c0392b;">[Duê nán ỉ chí phưng phu tợ chuán thủng mẩy sứ ớ uấn mính]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống phong phú.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. 比...更了解 (Bǐ... gèng liǎojiě)</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakChineseText('老工匠比年輕人更了解傳統藝術。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">老工匠比年輕人更了解傳統藝術。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #c0392b;">[Lảo cung chiang pǐ niến ching rấn câng léo chiể chuán thủng y su]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả những người trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. 約定做某事 (Yuēdìng zuò mǒu shì)</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakChineseText('村民們約定共同保護這項傳統習俗。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">村民們約定共同保護這項傳統習俗。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #c0392b;">[Chuân mính mân duê tinh cung thủng bảo hu chừa xiang chuán thủng xí sú]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước cùng nhau bảo vệ phong tục truyền thống này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('korean-translation')" style="background-color: #8e44ad;">📖 Hiển thị Bản dịch Tiếng Hàn (한국어 번역)</button>
+    <div id="korean-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #9b59b6; font-family: 'Lora', serif; font-size: 1.15em;">
+            어릴 때부터 어른이 될 때까지 두 사람은 원하는 것은 무엇이든 얻었습니다. 유일한 예외는 그들이 결코 부적절한 것을 원하지 않았다는 것입니다. 필요한 것은 무엇이든 부모님이 주셨고, 부모님이 다 들어주셨습니다. 그러다 온 가족을 깜짝 놀라게 한 요구를 하기 전까지는 말입니다. 바로 출가하겠다는 요청이었습니다. 부모님은 실망하고 슬퍼했지만 그들의 뜻을 꺾을 엄두를 내지 못했습니다. 그래서 두 사람은 출가했고, 처음에는 많은 수행원들을 데리고 라자가하(왕사성) 지역의 유명한 수행자인 산자야(Sanjaya) 밑에서 수행하기 위해 갔습니다.<br><br>
+
+            그 당시 라자가하에는 산자야라는 수행자가 두각을 나타내고 있었습니다. 그는 도덕적 원칙을 가지고 있었고, 명상을 수행했으며, 논쟁에 능숙하여 종종 담마(법)를 설파했습니다. 그 시기 라자가하 수도에서 알라라 칼라마와 웃다카 라마뿟따가 세상을 떠난 후, 산자야만이 남아 그 지역 최고의 스승으로 떠올랐습니다. 그가 유명했기 때문에 두 형제도 누구 밑에서 배워야 할지 몰라 그의 명성을 보고 그곳에 합류하여 출가했고, 많은 수행원들도 그들을 따라 수행했습니다.<br><br>
+
+            하지만 한 가지 문제가 있었습니다. 두 사람의 지적 능력이 너무 뛰어나서 스승이 하나를 가르치면 열을 이해했고, 열을 말하면 백을 이해했습니다. 그래서 점차 그들은 스승보다 더 많은 것을 이해하게 되었습니다. 그들의 마음속에는 스승의 가르침에 무언가 부족하다는, 즉 그의 가르침이 초월적이지 않다는 끊임없는 불안감이 남아있었습니다. 하지만 당장 어떻게 해야 할지 몰랐기 때문에 그들은 계속 수행하며 기다려보기로 했습니다. 그리고 그들은 서로 약속했습니다. "우리 두 사람 중 누구라도 먼저 진정한 깨달음을 얻는 사람이 나머지 한 사람에게 돌아와 알려주기로 하자."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('korean-vocabulary')" style="background-color: #8e44ad;">📝 Hiển thị Từ vựng Tiếng Hàn (어휘 & Cách đọc)</button>
+    <div id="korean-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('어린 시절')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">어린 시절</span> <span class="vocab-ipa">[ơ-rin xi-chơl]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('출가하다')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">출가하다</span> <span class="vocab-ipa">[chul-ga-ha-đa]</span> <span class="vocab-type">(v)</span>: Xuất gia, đi tu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('수행원')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">수행원</span> <span class="vocab-ipa">[xu-hêng-uôn]</span> <span class="vocab-type">(n)</span>: Tùy tùng, người hầu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('유명하다')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">유명하다</span> <span class="vocab-ipa">[yu-miơng-ha-đa]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('지혜')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">지혜</span> <span class="vocab-ipa">[chi-hiê]</span> <span class="vocab-type">(n)</span>: Trí tuệ.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('이해하다')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">이해하다</span> <span class="vocab-ipa">[i-hê-ha-đa]</span> <span class="vocab-type">(v)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('스승')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">스승</span> <span class="vocab-ipa">[xư-xưng]</span> <span class="vocab-type">(n)</span>: Thầy giáo, đạo sư.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('기다리다')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">기다리다</span> <span class="vocab-ipa">[ki-đa-ri-đa]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('약속하다')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">약속하다</span> <span class="vocab-ipa">[yak-xốc-ha-đa]</span> <span class="vocab-type">(v)</span>: Lời ước hẹn, giao ước.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakKoreanText('깨달음')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">깨달음</span> <span class="vocab-ipa">[kkê-đa-rưm]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('korean-grammar')" style="background-color: #8e44ad;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Hàn (Theme: Văn hóa Việt Nam)</button>
+    <div id="korean-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. 원하는 것은 무엇이든 (Wonhaneun geoseun mueosideun)</span>
+                <em>Muốn gì được nấy / Bất cứ thứ gì muốn.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakKoreanText('뗏(Tet) 명절 동안 아이들은 원하는 것은 무엇이든 받습니다.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">뗏(Tet) 명절 동안 아이들은 원하는 것은 무엇이든 받습니다.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #8e44ad;">[Ttết miơng-chơl đong-an a-i-tư-rưn uôn-ha-nưn cớ-xưn mu-ớt-xi-tưn pạt-xưm-ni-đa]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp lễ Tết, trẻ em nhận được bất cứ thứ gì chúng muốn (muốn gì được nấy).</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. 감히 ~하지 못하다 (Gamhi ~haji mothada)</span>
+                <em>Không dám làm gì (Thể hiện sự nề nếp, tôn kính).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakKoreanText('베트남 전통 문화에서 자녀들은 부모님께 감히 말대꾸하지 못합니다.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">베트남 전통 문화에서 자녀들은 부모님께 감히 말대꾸하지 못합니다.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #8e44ad;">[Bê-thư-nam chơn-thông mun-hoa-ê-xơ cha-nyơ-tư-rưn pu-mô-nim-kkê kam-hi mal-tê-kku-ha-chi mốt-ham-ni-đa]</span><br>
+                    <span class="example-vi">Dịch: Trong văn hóa truyền thống Việt Nam, con cái không dám cãi lời cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. ~로 유명하다 (~ro yumyeonghada)</span>
+                <em>Nổi tiếng về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakKoreanText('베트남은 전통 음식으로 유명합니다.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">베트남은 전통 음식으로 유명합니다.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #8e44ad;">[Bê-thư-nam-ưn chơn-thông ưm-xi-kư-rô yu-miơng-ham-ni-đa]</span><br>
+                    <span class="example-vi">Dịch: Việt Nam nổi tiếng với nền ẩm thực truyền thống.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. ~보다 더 많이 이해하다 (~boda deo mani ihaehada)</span>
+                <em>Hiểu hơn cả... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakKoreanText('나이 든 장인들은 젊은이들보다 전통 예술을 더 많이 이해합니다.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">나이 든 장인들은 젊은이들보다 전통 예술을 더 많이 이해합니다.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #8e44ad;">[Na-i tưn chang-in-tư-rưn chơl-mưn-i-tưl-bô-đa chơn-thông yê-xu-rưl tơ ma-ni i-hê-ham-ni-đa]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu nghệ thuật truyền thống hơn cả những người trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. ~하기로 약속하다 (~hagiro yaksokhada)</span>
+                <em>Ước hẹn / Giao ước làm gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakKoreanText('마을 사람들은 이 풍습을 보존하기로 약속했습니다.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">마을 사람들은 이 풍습을 보존하기로 약속했습니다.</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #8e44ad;">[Ma-ưl xa-ram-tư-rưn i phung-xư-pưl pô-chôn-ha-ki-rô yak-xốc-hét-xưm-ni-đa]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã giao ước bảo tồn phong tục này.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <button class="btn-toggle" onclick="toggleSection('japanese-translation')" style="background-color: #e67e22;">📖 Hiển thị Bản dịch Tiếng Nhật (日本語訳)</button>
+    <div id="japanese-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #d35400; font-family: 'Lora', serif; font-size: 1.15em;">
+            子供の頃から大人になるまで、二人は望むものを何でも手に入れてきました。唯一のことは、彼らが決して不適切なものを望まなかったことです。何が必要であっても、両親はそれを与えました。家族全員が驚くようなことを要求するまでは。それは、出家したいという願いでした。両親は失望し悲しみましたが、彼らの意志に逆らう勇気はありませんでした。こうして二人は出家し、最初は多くの従者を連れて、王舎城（ラージャグリハ）地域の有名な修行者サンジャヤのもとで修行を始めました。<br><br>
+
+            当時、王舎城にはサンジャヤという修行者が台頭していました。彼は道徳的原則を持ち、瞑想を実践し、論争に長けていたため、しばしば法（ダッマ）を説いていました。その頃の王舎城では、アーラーラ・カーラーマとウッダカ・ラーマプッタが亡くなった後、サンジャヤだけが残り、その地域でナンバーワンの導師として浮上しました。彼は有名で、二人の兄弟も他に誰に師事すべきかわからなかったため、彼の名声を見て加わり出家しました。多くの従者も同様に修行しました。<br><br>
+
+            しかし、一つ問題がありました。二人の知性は非常に超越していたため、師が一を教えれば彼らは十を理解し、十を言えば百を理解しました。そのため、徐々に彼らは師よりも多くのことを理解するようになりました。彼らの心の中には、師の教えに何かが足りない、つまり彼の教えが超越的ではないという、絶え間ない不安が残っていました。しかし、現時点で他に何をすべきかわからなかったため、彼らはただ修行を続けて待つことにしました。彼らは互いに約束を交わしました。「私たちの二人のうち、誰が最初に真の悟りを見つけても、戻って相手に知らせなければならない。」
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('japanese-vocabulary')" style="background-color: #e67e22;">📝 Hiển thị Từ vựng Tiếng Nhật (単語 & 読み方)</button>
+    <div id="japanese-vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('子供時代')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">子供時代 (Kodomo jidai)</span> <span class="vocab-ipa">[Kô-đô-mô chi-đai]</span> <span class="vocab-type">(n)</span>: Thời thơ ấu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('出家')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">出家 (Shukke)</span> <span class="vocab-ipa">[Súc-kê]</span> <span class="vocab-type">(v)</span>: Xuất gia, đi tu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('修行')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">修行 (Shugyō)</span> <span class="vocab-ipa">[Su-ghi-ô]</span> <span class="vocab-type">(v/n)</span>: Tu hành, rèn luyện.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('有名')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">有名 (Yūmei)</span> <span class="vocab-ipa">[Yuu-mêi]</span> <span class="vocab-type">(adj)</span>: Nổi tiếng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('知性')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">知性 (Chisei)</span> <span class="vocab-ipa">[Chi-xêi]</span> <span class="vocab-type">(n)</span>: Trí tuệ, sự thông minh.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('理解')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">理解 (Rikai)</span> <span class="vocab-ipa">[Ri-kai]</span> <span class="vocab-type">(v/n)</span>: Hiểu, thấu hiểu.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('導師')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">導師 (Dōshi)</span> <span class="vocab-ipa">[Đô-si]</span> <span class="vocab-type">(n)</span>: Đạo sư, người dẫn dắt.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('待つ')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">待つ (Matsu)</span> <span class="vocab-ipa">[Ma-chư]</span> <span class="vocab-type">(v)</span>: Chờ đợi.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('約束')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">約束 (Yakusoku)</span> <span class="vocab-ipa">[Ya-cư-xô-cư]</span> <span class="vocab-type">(n)</span>: Lời hứa, ước hẹn.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakJapaneseText('悟り')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">悟り (Satori)</span> <span class="vocab-ipa">[Sa-tô-ri]</span> <span class="vocab-type">(n)</span>: Sự giác ngộ.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('japanese-grammar')" style="background-color: #e67e22;">🌿 Hiển thị Cấu trúc & Ví dụ Tiếng Nhật (Theme: Văn hóa Việt Nam)</button>
+    <div id="japanese-grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. 何でも (Nandemo)</span>
+                <em>Bất cứ điều gì... (Muốn gì được nấy).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakJapaneseText('テトの間、子供たちは食べたい伝統料理を何でも食べることができます。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">テトの間、子供たちは食べたい伝統料理を何でも食べることができます。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #e67e22;">[Tê-tô nô ai-đa, cô-đô-mô-ta-chi ua ta-bê-tai đên-tô-ri-ô-ri ô nan-đê-mô ta-bê-ru cô-tô ga đê-ki-ma-xư]</span><br>
+                    <span class="example-vi">Dịch: Trong dịp Tết, trẻ em có thể ăn bất cứ món ăn truyền thống nào chúng muốn.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. ~に逆らう (ni sakarau)</span>
+                <em>Trái ý / Chống lại (Thường dùng trong nề nếp gia đình).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakJapaneseText('ベトナムの伝統では、子供は両親の意志に逆らうことをあえてしません。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">ベトナムの伝統では、子供は両親の意志に逆らうことをあえてしません。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #e67e22;">[Bê-tô-na-mư nô đên-tô đê ua, cô-đô-mô ua ri-ô-sin nô i-si ni xa-ca-ra-u cô-tô ô a-ê-tê si-ma-xên]</span><br>
+                    <span class="example-vi">Dịch: Theo truyền thống Việt Nam, con cái không dám trái ý cha mẹ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. ~に長けている (ni takete iru)</span>
+                <em>Giỏi về / Thuần thục về cái gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakJapaneseText('ベトナムの職人は竹や藤を編んで美しい伝統工芸品を作ることに長けています。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">ベトナムの職人は竹や藤を編んで美しい伝統工芸品を作ることに長けています。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #e67e22;">[Bê-tô-na-mư nô xô-cư-nin ua ta-kê ya tô-u ô am-đê ư-chư-cư-si đên-tô-cô-ghê-hin ô chư-cư-ru cô-tô ni ta-kê-tê i-ma-xư]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân Việt Nam rất giỏi trong việc đan tre và mây để làm ra đồ thủ công truyền thống đẹp mắt.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. ~より多く理解する (yori ooku rikai suru)</span>
+                <em>Hiểu nhiều hơn... (So sánh hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakJapaneseText('老職人は若者より多く伝統芸術を理解しています。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">老職人は若者より多く伝統芸術を理解しています。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #e67e22;">[Rô-xô-cư-nin ua ua-ca-mô-nô yô-ri ô-cư đên-tô-ghê-chư-chư ô ri-kai si-tê i-ma-xư]</span><br>
+                    <span class="example-vi">Dịch: Các nghệ nhân già hiểu về nghệ thuật truyền thống nhiều hơn giới trẻ.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. ~ことにする (koto ni suru)</span>
+                <em>Quyết định làm gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakJapaneseText('村人たちは伝統的な工芸村を保存することにしました。')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">村人たちは伝統的な工芸村を保存することにしました。</span><br>
+                    <span class="vocab-ipa" style="font-size: 0.9em; color: #e67e22;">[Mư-ra-bi-tô ta-chi ua đên-tô-tê-ki na cô-ghê mư-ra ô hô-zôn xư-ru cô-tô ni si-ma-si-ta]</span><br>
+                    <span class="example-vi">Dịch: Dân làng đã quyết định bảo tồn làng nghề truyền thống.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        function speakJapaneseText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'ja-JP'; // Thiết lập ngôn ngữ là Tiếng Nhật
+                msg.rate = 0.9; 
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakKoreanText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'ko-KR'; // Thiết lập ngôn ngữ là Tiếng Hàn
+                msg.rate = 0.85; 
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakChineseText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'zh-CN'; // Thiết lập ngôn ngữ là Tiếng Trung (Đại lục/Phổ thông)
+                msg.rate = 0.85; 
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakFrenchText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'fr-FR'; // Thiết lập ngôn ngữ là Tiếng Pháp
+                msg.rate = 0.85; 
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakSpanishText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'es-ES'; // Thiết lập ngôn ngữ là Tiếng Tây Ban Nha
+                msg.rate = 0.9; 
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakGermanText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'de-DE'; // Thiết lập ngôn ngữ là Tiếng Đức
+                msg.rate = 0.85; // Tốc độ đọc chậm lại một chút để dễ nghe
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm.");
+            }
+        }
+    </script>
+    <script>
+        function speakRussianText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                var msg = new SpeechSynthesisUtterance();
+                msg.text = text;
+                msg.lang = 'ru-RU'; // Thiết lập ngôn ngữ là Tiếng Nga
+                msg.rate = 0.85; // Tốc độ đọc chậm lại một chút để dễ nghe
+                msg.pitch = 1; 
+                
+                window.speechSynthesis.speak(msg);
+            } else {
+                alert("Rất tiếc, trình duyệt của bạn не поддерживает tính năng phát âm.");
+            }
+        }
+    </script>
+</div>
+
+<script>
+    // Hàm ẩn/hiện nội dung
+    function toggleSection(sectionId) {
+        var content = document.getElementById(sectionId);
+        var btn = event.currentTarget;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.classList.remove("active");
+        } else {
+            content.style.display = "block";
+            btn.classList.add("active");
+        }
+    }
+
+    // Hàm phát âm tiếng Anh sử dụng Web Speech API
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US'; 
+            msg.rate = 0.9; 
+            msg.pitch = 1; 
+            
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm (Web Speech API). Hãy thử dùng Google Chrome hoặc Safari nhé!");
+        }
+    }
+</script>
+
+</body>
+</html>
